@@ -1,15 +1,36 @@
-﻿namespace AdventOfCode;
+namespace AdventOfCode;
 
-public class Day01 : BaseDay
+public sealed class Day01 : BaseDay
 {
-    private readonly string _input;
+    private readonly int[] _ids;
 
     public Day01()
     {
-        _input = File.ReadAllText(InputFilePath);
+        _ids = File.ReadAllText(InputFilePath)
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(int.Parse)
+            .ToArray();
     }
 
-    public override ValueTask<string> Solve_1() => new($"Solution to {ClassPrefix} {CalculateIndex()}, part 1");
+    public override ValueTask<string> Solve_1() => new(Solve1().ToString());
+    public override ValueTask<string> Solve_2() => new(Solve2().ToString());
 
-    public override ValueTask<string> Solve_2() => new($"Solution to {ClassPrefix} {CalculateIndex()}, part 2");
+    private long Solve1()
+    {
+        return _ids
+            .CountBy(id => id)
+            .OrderByDescending(kv => kv.Value)
+            .Take(3)
+            .Aggregate(1L, (product, kv) => product * kv.Key);
+    }
+
+    private long Solve2()
+    {
+        return _ids
+            .CountBy(id => id)
+            .OrderBy(kv => kv.Value)
+            .Take(3)
+            .Aggregate(1L, (product, kv) => product * kv.Key);
+    }
+
 }
