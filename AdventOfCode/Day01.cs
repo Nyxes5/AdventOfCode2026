@@ -32,5 +32,4 @@ public sealed class Day01 : BaseDay
             .Take(3)
             .Aggregate(1L, (product, kv) => product * kv.Key);
     }
-
 }
