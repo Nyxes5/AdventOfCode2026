@@ -3,7 +3,6 @@ namespace AdventOfCode;
 public sealed class Day03 : BaseDay
 {
     private readonly string[] _grid;
-    private readonly List<(int Row, int Col)> _trees = [];
     private readonly int _rows;
     private readonly int _cols;
 
@@ -12,15 +11,6 @@ public sealed class Day03 : BaseDay
         _grid = [.. File.ReadAllLines(InputFilePath)];
         _rows = _grid.Length;
         _cols = _grid[0].Length;
-        
-        for (var row = 0; row < _grid.Length; row++)
-        {
-            for (var col = 0; col < _grid[row].Length; col++)
-            {
-                if (_grid[row][col] == '#')
-                    _trees.Add((row, col));
-            }
-        }
     }
 
     public override ValueTask<string> Solve_1() => new(Solve1().ToString());
@@ -50,11 +40,21 @@ public sealed class Day03 : BaseDay
 
     private int Solve2()
     {
+        List<(int Row, int Col)> trees = [];
+        for (var row = 0; row < _grid.Length; row++)
+        {
+            for (var col = 0; col < _grid[row].Length; col++)
+            {
+                if (_grid[row][col] == '#')
+                    trees.Add((row, col));
+            }
+        }
+        
         var count = 0;
 
-        foreach (var (row, col) in _trees)
+        foreach (var (row, col) in trees)
         {
-            foreach (var (row2, col2) in _trees)
+            foreach (var (row2, col2) in trees)
             {
                 // Step from tree A to tree B
                 var deltaRow = row2 - row;
