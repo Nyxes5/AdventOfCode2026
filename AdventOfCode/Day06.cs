@@ -1,3 +1,5 @@
+using AdventOfCode.Common;
+
 namespace AdventOfCode;
 
 public sealed class Day06 : BaseDay
@@ -65,7 +67,7 @@ public sealed class Day06 : BaseDay
         var realTo3 = realPos3 - realPos1;
         var targetPosition = realPos1 + (realTo2 * weightOf2 + realTo3 * weightOf3) / basisArea;
 
-        return $"{targetPosition.X},{targetPosition.Y}";
+        return targetPosition.ToString();
     }
 
     private static Point ToGrid(int distanceFromOrigin, int distanceFromXCorner, int sideLength)
@@ -97,33 +99,5 @@ public sealed class Day06 : BaseDay
                 queue.Enqueue(other);
 
         return distances;
-    }
-}
-
-public readonly record struct Point(int X, int Y)
-{
-    public static Point operator +(Point a, Point b)
-    {
-        return new Point(a.X + b.X, a.Y + b.Y);
-    }
-
-    public static Point operator -(Point a, Point b)
-    {
-        return new Point(a.X - b.X, a.Y - b.Y);
-    }
-
-    public static Point operator *(Point p, int n)
-    {
-        return new Point(p.X * n, p.Y * n);
-    }
-
-    public static Point operator /(Point p, int n)
-    {
-        return new Point(p.X / n, p.Y / n);
-    }
-
-    public static int Cross(Point a, Point b)
-    {
-        return a.X * b.Y - a.Y * b.X;
     }
 }
